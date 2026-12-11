@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oxígeno · Argógeno · Dinamógeno · Diafógeno · Plektógeno · Morfógeno · Desmeno · Kausteno · Harpaxeno · Kriptón</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070c;
+      --panel: rgba(11, 15, 24, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #e8edf7;
+      --muted: #93a1b8;
+      --accent: #7cc4ff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 288px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+    .el-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+    .el-num {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .nav button:disabled { opacity: 0.3; cursor: default; }
+    .nav-label {
+      flex: 1;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .etym-note {
+      margin: -6px 0 10px;
+      font-size: 11px;
+      font-style: italic;
+      color: var(--accent);
+      text-align: center;
+      opacity: 0.9;
+    }
+    .ptable {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .cell.gap { background: transparent; }
+    .cell.lit {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    label {
+      display: block;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin-top: 4px;
+      accent-color: var(--accent);
+    }
+
+
+
+    .el-sym {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .meta-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+
+
+
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <aside class="hud">
+    <div class="el-head">
+      <h1 id="el-name">Oxígeno / Heliógeno</h1>
+      <span class="el-num" id="el-num">01</span>
+    </div>
+   <div class="nav">
+      <button id="prev" type="button">←</button>
+      <span class="nav-label" id="el-state">1s¹ · génesis</span>
+      <button id="next" type="button">→</button>
+    </div>
+    <div class="etym-note" id="el-etym">gr. hēlios · engendrador solar</div>
+    <div class="ptable" id="ptable"></div>
+
+
+
+
+
+    <label>
+      <span class="row"><span>Radio a₀</span><strong id="v-a0">0.21</strong></span>
+      <input id="a0" type="range" min="0.14" max="0.65" step="0.01" value="0.21" />
+    </label>
+    <label>
+      <span class="row"><span>Núcleo duro</span><strong id="v-core">3.35</strong></span>
+      <input id="core" type="range" min="0.00" max="6.00" step="0.05" value="3.35" />
+    </label>
+    <label>
+      <span class="row"><span>Borrones del vacío</span><strong id="v-vac">1.50</strong></span>
+      <input id="vac" type="range" min="0.00" max="1.50" step="0.02" value="1.50" />
+    </label>
+    <label>
+      <span class="row"><span>Exposición</span><strong id="v-exp">0.75</strong></span>
+      <input id="exp" type="range" min="0.40" max="2.50" step="0.05" value="0.75" />
+    </label>
+
+
+
+
+
+
+
+
+
+    <div class="hint">Arrastra para orbitar · Rueda para zoom</div>
+    <div class="meta-footer">
+      SERIES G // ESTÁNDAR DE NOMENCLATURA ABIERTA v2.4<br>
+      BASE TEÓRICA: MODELO ONDULATORIO (1928)
+    </div>
+  </aside>
+
+
+
+
+
+  <script>
+    const canvas = document.getElementById("gl");
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+    if (!gl) {
+      document.body.innerHTML = "<p style='padding:24px'>Este navegador no soporta WebGL2.</p>";
+      throw new Error("WebGL2 no disponible");
+    }
+
+    const vs = `#version 300 es
+      const vec2 VERTS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+      void main() { gl_Position = vec4(VERTS[gl_VertexID], 0.0, 1.0); }
+    `;
+
+    const fs = `#version 300 es
+      precision highp float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform vec2 uRot;
+      uniform float uDist;
+      uniform float uA0;
+      uniform float uCore;
+      uniform float uVac;
+      uniform float uExp;
+      uniform int uMode;
+      out vec4 fragColor;
+
+      const float REF_A0 = 0.34;
+
+      float hash31(vec3 p) {
+        p = fract(p * 0.1031);
+        p += dot(p, p.yzx + 33.33);
+        return fract((p.x + p.y) * p.z);
+      }
+
+      float noise(vec3 p) {
+        vec3 i = floor(p);
+        vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float n000 = hash31(i);
+        float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+        float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+        float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+        float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+        float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+        float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+        float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+        return mix(
+          mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
+          mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
+          f.z
+        );
+      }
+
+      float fbm(vec3 p) {
+        float sum = 0.0;
+        float amp = 0.5;
+        for (int i = 0; i < 4; i++) {
+          sum += amp * noise(p);
+          p = p * 2.07 + vec3(13.1, 7.7, 5.3);
+          amp *= 0.5;
+        }
+        return sum;
+      }
+
+      mat3 rotY(float a) {
+        float c = cos(a), s = sin(a);
+        return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+      }
+
+      mat3 rotX(float a) {
+        float c = cos(a), s = sin(a);
+        return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
+      }
+
+      vec2 intersectSphere(vec3 ro, vec3 rd, float radius) {
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - radius * radius;
+        float h = b * b - c;
+        if (h < 0.0) return vec2(1.0, -1.0);
+        h = sqrt(h);
+        return vec2(-b - h, -b + h);
+      }
+
+
+      float evalOrbital(vec3 p, float a0, float t, int mode) {
+        float r = length(p);
+        float u = r / a0;
+        float normScale = (REF_A0 * REF_A0 * REF_A0) / (a0 * a0 * a0);
+
+        if (mode == 0 || mode == 1) {
+          float dens = (mode == 1) ? 1.55 : 1.0;
+          return normScale * dens * exp(-2.0 * u);
+        }
+        if (mode == 2 || mode == 3) {
+          float psi2s = (2.0 - u) * exp(-0.5 * u);
+          float dens = (mode == 3) ? 1.45 : 1.0;
+          return normScale * dens * 0.12 * psi2s * psi2s;
+        }
+        vec3 n = p / max(r, 1e-4);
+        float radial2p = (u * u) * exp(-u) * 0.06;
+
+        if (mode == 4) return normScale * radial2p * (n.y * n.y);
+        if (mode == 5) return normScale * radial2p * (n.x * n.x);
+        if (mode == 6) return normScale * radial2p * (n.z * n.z);
+        if (mode == 7) return normScale * radial2p * (n.x * n.x + n.y * n.y) * 0.75;
+        if (mode == 8) return normScale * radial2p * (n.x * n.x + n.y * n.y + 0.65 * n.z * n.z) * 0.65;
+        return normScale * radial2p * 0.90;
+      }
+
+      void sampleField(vec3 p, float t, out float cloud, out float lumps, out float core) {
+        float psiSq = evalOrbital(p, uA0, t, uMode);
+        float smear = fbm(p * 6.5 + vec3(0.0, t * 0.22, -t * 0.17)) - 0.5;
+        float nA = fbm(p * 11.5 - vec3(t * 0.31, -t * 0.19, t * 0.27));
+        float nB = noise(p * 23.0 + vec3(-t * 0.55, t * 0.43, t * 0.37));
+        float rawLumps = smoothstep(0.56, 0.78, nA) * smoothstep(0.35, 0.85, nB);
+        float coreGain = (uMode == 1 || uMode == 9) ? 1.40 : 1.0;
+
+        cloud = max(0.0, psiSq * (1.0 + smear * 0.75 * uVac));
+        lumps = rawLumps * psiSq * 1.9 * uVac;
+        core  = uCore * coreGain * exp(-dot(p, p) / 0.0022);
+      }
+
+      void main() {
+        vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+        mat3 camRot = rotY(uRot.x) * rotX(uRot.y);
+        vec3 ro = camRot * vec3(0.0, 0.0, uDist);
+        vec3 rd = normalize(camRot * vec3(uv, -1.65));
+
+        float bound = max(1.6, uA0 * (uMode >= 2 ? 7.4 : 5.2));
+        vec2 span = intersectSphere(ro, rd, bound);
+
+        vec3 baseTint = vec3(0.30, 0.62, 1.00);
+        vec3 lumpTint = vec3(0.88, 0.72, 1.00);
+        vec3 coreTint = vec3(1.00, 0.96, 0.88);
+
+        if (uMode == 1)      { baseTint = vec3(1.00, 0.68, 0.26); lumpTint = vec3(1.00, 0.86, 0.52); }
+        else if (uMode == 2) { baseTint = vec3(0.44, 0.86, 1.00); lumpTint = vec3(0.76, 0.66, 1.00); }
+        else if (uMode == 3) { baseTint = vec3(0.38, 0.92, 0.74); lumpTint = vec3(0.96, 0.84, 0.48); }
+        else if (uMode == 4) { baseTint = vec3(0.76, 0.48, 1.00); lumpTint = vec3(0.96, 0.72, 1.00); }
+        else if (uMode == 5) { baseTint = vec3(1.00, 0.45, 0.62); lumpTint = vec3(1.00, 0.80, 0.66); }
+        else if (uMode == 6) { baseTint = vec3(0.28, 0.84, 0.88); lumpTint = vec3(0.68, 0.96, 0.86); }
+        else if (uMode == 7) { baseTint = vec3(1.00, 0.36, 0.22); lumpTint = vec3(1.00, 0.76, 0.30); }
+        else if (uMode == 8) { baseTint = vec3(0.58, 0.94, 0.36); lumpTint = vec3(0.90, 0.98, 0.56); }
+        else if (uMode == 9) { baseTint = vec3(0.68, 0.38, 1.00); lumpTint = vec3(0.45, 0.85, 1.00); }
+
+        vec3 accum = vec3(0.0);
+        if (span.x < span.y) {
+          float t0 = max(0.0, span.x);
+          float t1 = span.y;
+          const int STEPS = 48;
+          float dt = (t1 - t0) / float(STEPS);
+          float jitter = hash31(vec3(gl_FragCoord.xy, fract(uTime) * 60.0));
+          for (int i = 0; i < STEPS; i++) {
+            float s = t0 + (float(i) + jitter) * dt;
+            vec3 p = ro + rd * s;
+            float cloud, lumps, core;
+            sampleField(p, uTime, cloud, lumps, core);
+            accum += (baseTint * cloud * 0.95 + lumpTint * lumps * 1.15 + coreTint * core * 2.20) * dt;
+          }
+        }
+        vec3 col = 1.0 - exp(-accum * uExp);
+        col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+        fragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(sh) || "Error compilando shader");
+      }
+      return sh;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(prog) || "Error enlazando programa");
+    }
+    gl.useProgram(prog);
+
+    const loc = {
+      res:  gl.getUniformLocation(prog, "uRes"),
+      time: gl.getUniformLocation(prog, "uTime"),
+      rot:  gl.getUniformLocation(prog, "uRot"),
+      dist: gl.getUniformLocation(prog, "uDist"),
+      a0:   gl.getUniformLocation(prog, "uA0"),
+      core: gl.getUniformLocation(prog, "uCore"),
+      vac:  gl.getUniformLocation(prog, "uVac"),
+      exp:  gl.getUniformLocation(prog, "uExp"),
+      mode: gl.getUniformLocation(prog, "uMode"),
+    };
+
+    const elements = [
+      { name: "Heliógeno",  sym: "Hl", num: "01", state: "1s¹ · génesis",    etym: "gr. hēlios · engendrador solar",      mode: 0, row: 0, col: 0,  accent: "#7cc4ff" },
+      { name: "Argógeno",   sym: "Ar", num: "02", state: "1s² · reposo",     etym: "gr. argós · inactivo, en reposo",     mode: 1, row: 0, col: 17, accent: "#ffb44c" },
+      { name: "Dinamógeno", sym: "Dn", num: "03", state: "2s¹ · impulso",    etym: "gr. dýnamis · potencia y movimiento", mode: 2, row: 1, col: 0,  accent: "#7ae2ff" },
+      { name: "Diafógeno",  sym: "Df", num: "04", state: "2s² · claridad",   etym: "gr. diaphanḗs · translúcido, ligero", mode: 3, row: 1, col: 1,  accent: "#62ebbd" },
+      { name: "Plektógeno", sym: "Pl", num: "05", state: "2p¹ · tejido y",   etym: "gr. plektós · trenzado estructural",  mode: 4, row: 1, col: 12, accent: "#d39bff" },
+      { name: "Morfógeno",  sym: "Mr", num: "06", state: "2p² · forma x",    etym: "gr. morphḗ · arquitecto de formas",   mode: 5, row: 1, col: 13, accent: "#ff85a1" },
+      { name: "Desmeno",    sym: "Ds", num: "07", state: "2p³ · enlace z",   etym: "gr. desmós · ligadura y vínculo",     mode: 6, row: 1, col: 14, accent: "#64dfdf" },
+      { name: "Kausteno",   sym: "Ks", num: "08", state: "2p⁴ · combustión", etym: "gr. kaustós · abrasador, ígneo",      mode: 7, row: 1, col: 15, accent: "#ff7b54" },
+      { name: "Harpaxeno",  sym: "Hx", num: "09", state: "2p⁵ · captura",    etym: "gr. hárpax · rapaz, que arrebata",    mode: 8, row: 1, col: 16, accent: "#b5e48c" },
+      { name: "Kriptón",    sym: "Kr", num: "10", state: "2p⁶ · oculto",     etym: "gr. kryptós · sellado, oculto",       mode: 9, row: 1, col: 17, accent: "#c77dff" },
+    ];
+
+
+    function hasCell(r, c) {
+      if (r === 0) return c === 0 || c === 17;
+      if (r === 1 || r === 2) return c <= 1 || c >= 12;
+      return true;
+    }
+
+    const ptable = document.getElementById("ptable");
+    const cellMap = new Map();
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 18; c++) {
+        const active = hasCell(r, c);
+        const el = document.createElement("span");
+        el.className = active ? "cell" : "cell gap";
+        ptable.appendChild(el);
+        if (active) cellMap.set(r + "," + c, el);
+      }
+    }
+
+    const state = { index: 0, rotX: 0.35, rotY: 0.22, dist: 2.35, a0: 0.21, core: 3.35, vac: 1.50, exp: 0.75 };
+
+    const ui = {
+      name: document.getElementById("el-name"),
+      num:  document.getElementById("el-num"),
+      desc: document.getElementById("el-state"),
+      etym: document.getElementById("el-etym"),
+      prev: document.getElementById("prev"),
+      next: document.getElementById("next"),
+    };
+
+    function renderElement() {
+      const item = elements[state.index];
+      state.dist = item.mode >= 2 ? 4.4 : 2.35;
+      ui.name.innerHTML = `${item.name} <span class="el-sym">${item.sym}</span>`;
+      ui.num.textContent = item.num;
+      ui.desc.textContent = item.state;
+      ui.etym.textContent = item.etym;
+      ui.prev.disabled = state.index === 0;
+      ui.next.disabled = state.index === elements.length - 1;
+      document.documentElement.style.setProperty("--accent", item.accent);
+      cellMap.forEach((node) => node.classList.remove("lit"));
+      const activeCell = cellMap.get(item.row + "," + item.col);
+      if (activeCell) activeCell.classList.add("lit");
+    }
+
+
+    ui.prev.addEventListener("click", () => { if (state.index > 0) { state.index -= 1; renderElement(); } });
+    ui.next.addEventListener("click", () => { if (state.index < elements.length - 1) { state.index += 1; renderElement(); } });
+
+    function bindSlider(id, key) {
+      const input = document.getElementById(id);
+      const out = document.getElementById("v-" + id);
+      const sync = () => { state[key] = parseFloat(input.value); out.textContent = state[key].toFixed(2); };
+      input.addEventListener("input", sync);
+      sync();
+    }
+
+    bindSlider("a0", "a0");
+    bindSlider("core", "core");
+    bindSlider("vac", "vac");
+    bindSlider("exp", "exp");
+    renderElement();
+
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      state.rotX -= (e.clientX - lastX) * 0.007;
+      state.rotY = Math.max(-1.45, Math.min(1.45, state.rotY - (e.clientY - lastY) * 0.007));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    canvas.addEventListener("pointerup", () => { dragging = false; });
+    canvas.addEventListener("pointercancel", () => { dragging = false; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      state.dist = Math.max(1.15, Math.min(8.0, state.dist + e.deltaY * 0.0015));
+    }, { passive: false });
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0, 0, w, h);
+    }
+
+    function frame(ms) {
+      resize();
+      gl.uniform2f(loc.res, canvas.width, canvas.height);
+      gl.uniform1f(loc.time, ms * 0.001);
+      gl.uniform2f(loc.rot, state.rotX, state.rotY);
+      gl.uniform1f(loc.dist, state.dist);
+      gl.uniform1f(loc.a0, state.a0);
+      gl.uniform1f(loc.core, state.core);
+      gl.uniform1f(loc.vac, state.vac);
+      gl.uniform1f(loc.exp, state.exp);
+      gl.uniform1i(loc.mode, elements[state.index].mode);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
