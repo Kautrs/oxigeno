@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oxígeno · Argógeno · Dinamógeno · Diafógeno · Plektógeno · Morfógeno · Desmeno · Kausteno · Harpaxeno · Kriptón</title>
+  <title>Series G · Tabla Completa (118 Elementos) · Estándar v2.4</title>
   <style>
     :root {
       color-scheme: dark;
       --bg: #05070c;
-      --panel: rgba(11, 15, 24, 0.78);
+      --panel: rgba(11, 15, 24, 0.84);
       --border: rgba(255, 255, 255, 0.12);
       --text: #e8edf7;
       --muted: #93a1b8;
@@ -34,7 +34,7 @@
       position: fixed;
       top: 16px;
       left: 16px;
-      width: 288px;
+      width: 302px;
       padding: 14px 16px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -50,21 +50,41 @@
     h1 {
       margin: 0;
       font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 500;
-      line-height: 1.05;
+      line-height: 1.1;
+    }
+    .el-sym {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      vertical-align: middle;
     }
     .el-num {
       font-variant-numeric: tabular-nums;
       font-size: 13px;
       color: var(--muted);
     }
-
     .nav {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 8px 0 12px;
+      margin: 8px 0 8px;
+    }
+    .nav button {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      padding: 4px 10px;
+      font-size: 14px;
+      cursor: pointer;
     }
     .nav button:disabled { opacity: 0.3; cursor: default; }
     .nav-label {
@@ -74,12 +94,12 @@
       text-align: center;
     }
     .etym-note {
-      margin: -6px 0 10px;
+      margin: -2px 0 10px;
       font-size: 11px;
       font-style: italic;
       color: var(--accent);
       text-align: center;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .ptable {
       display: grid;
@@ -87,20 +107,21 @@
       gap: 2px;
       margin-bottom: 12px;
     }
-
     .cell {
       aspect-ratio: 1;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
     }
-    .cell.gap { background: transparent; }
+    .cell:hover { background: rgba(255, 255, 255, 0.38); }
+    .cell.gap { background: transparent; cursor: default; }
     .cell.lit {
-      background: var(--accent);
+      background: var(--accent) !important;
       box-shadow: 0 0 8px var(--accent);
     }
     label {
       display: block;
-      margin-top: 9px;
+      margin-top: 8px;
       font-size: 12px;
       color: var(--muted);
     }
@@ -111,31 +132,16 @@
     }
     input[type="range"] {
       width: 100%;
-      margin-top: 4px;
+      margin-top: 3px;
       accent-color: var(--accent);
     }
-
-
-
-    .el-sym {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 1px 6px;
-      border: 1px solid var(--accent);
-      border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      vertical-align: middle;
-    }
     .hint {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 11px;
       color: var(--muted);
     }
     .meta-footer {
-      margin-top: 10px;
+      margin-top: 8px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -144,10 +150,6 @@
       color: var(--muted);
       letter-spacing: 0.02em;
     }
-
-
-
-
   </style>
 </head>
 <body>
@@ -155,21 +157,16 @@
 
   <aside class="hud">
     <div class="el-head">
-      <h1 id="el-name">Oxígeno / Heliógeno</h1>
-      <span class="el-num" id="el-num">01</span>
+      <h1 id="el-name">Heliógeno <span class="el-sym">Hl</span></h1>
+      <span class="el-num" id="el-num">001</span>
     </div>
-   <div class="nav">
+    <div class="nav">
       <button id="prev" type="button">←</button>
       <span class="nav-label" id="el-state">1s¹ · génesis</span>
       <button id="next" type="button">→</button>
     </div>
     <div class="etym-note" id="el-etym">gr. hēlios · engendrador solar</div>
     <div class="ptable" id="ptable"></div>
-
-
-
-
-
     <label>
       <span class="row"><span>Radio a₀</span><strong id="v-a0">0.21</strong></span>
       <input id="a0" type="range" min="0.14" max="0.65" step="0.01" value="0.21" />
@@ -186,24 +183,12 @@
       <span class="row"><span>Exposición</span><strong id="v-exp">0.75</strong></span>
       <input id="exp" type="range" min="0.40" max="2.50" step="0.05" value="0.75" />
     </label>
-
-
-
-
-
-
-
-
-
     <div class="hint">Arrastra para orbitar · Rueda para zoom</div>
     <div class="meta-footer">
       SERIES G // ESTÁNDAR DE NOMENCLATURA ABIERTA v2.4<br>
-      BASE TEÓRICA: MODELO ONDULATORIO (1928)
+      BASE TEÓRICA: MODELO ONDULATORIO (1928) · Z=118
     </div>
   </aside>
-
-
-
 
 
   <script>
@@ -230,9 +215,12 @@
       uniform float uVac;
       uniform float uExp;
       uniform int uMode;
+      uniform int uShell;
+      uniform vec3 uBaseCol;
+      uniform vec3 uLumpCol;
       out vec4 fragColor;
 
-      const float REF_A0 = 0.34;
+      const float REF_A0 = 0.21;
 
       float hash31(vec3 p) {
         p = fract(p * 0.1031);
@@ -289,39 +277,71 @@
         return vec2(-b - h, -b + h);
       }
 
-
-      float evalOrbital(vec3 p, float a0, float t, int mode) {
+      // 14 Modos Orbitales Reales:
+      // 0: s¹ | 1: s²
+      // 2: p¹ (y) | 3: p² (x) | 4: p³ (z) | 5: p⁴ (xy) | 6: p⁵ (triaxial) | 7: p⁶ (esfera)
+      // 8: d¹/d² (trébol xy) | 9: d³/d⁴ (toroide dz²) | 10: d⁶/d⁷/d⁸/d⁹ (doble trébol) | 11: d⁵/d¹⁰ (esfera d)
+      // 12: f¹..f⁶ / f⁸..f¹³ (roseta octupolar) | 13: f⁷/f¹⁴ (esfera f)
+      float evalOrbital(vec3 p, float a0, int mode, int shell) {
         float r = length(p);
-        float u = r / a0;
+        float n = float(shell);
+        float u = r / (a0 * (0.65 + 0.35 * n));
         float normScale = (REF_A0 * REF_A0 * REF_A0) / (a0 * a0 * a0);
 
-        if (mode == 0 || mode == 1) {
-          float dens = (mode == 1) ? 1.55 : 1.0;
-          return normScale * dens * exp(-2.0 * u);
+        float shellsWave = 1.0;
+        if (shell > 1) {
+          float k = (n - 1.0) * 1.65;
+          float c = cos(u * k);
+          shellsWave = mix(1.0, 0.35 + 0.85 * c * c, 0.65);
         }
-        if (mode == 2 || mode == 3) {
-          float psi2s = (2.0 - u) * exp(-0.5 * u);
-          float dens = (mode == 3) ? 1.45 : 1.0;
-          return normScale * dens * 0.12 * psi2s * psi2s;
-        }
-        vec3 n = p / max(r, 1e-4);
-        float radial2p = (u * u) * exp(-u) * 0.06;
 
-        if (mode == 4) return normScale * radial2p * (n.y * n.y);
-        if (mode == 5) return normScale * radial2p * (n.x * n.x);
-        if (mode == 6) return normScale * radial2p * (n.z * n.z);
-        if (mode == 7) return normScale * radial2p * (n.x * n.x + n.y * n.y) * 0.75;
-        if (mode == 8) return normScale * radial2p * (n.x * n.x + n.y * n.y + 0.65 * n.z * n.z) * 0.65;
-        return normScale * radial2p * 0.90;
+        if (mode == 0 || mode == 1) {
+          float dens = (mode == 1) ? 1.55 : 1.05;
+          return normScale * dens * shellsWave * exp(-2.0 * u);
+        }
+
+        vec3 d = p / max(r, 1e-4);
+        float radP = (u * u) * exp(-1.15 * u) * 0.22 * shellsWave;
+
+        if (mode == 2) return normScale * radP * (d.y * d.y);
+        if (mode == 3) return normScale * radP * (d.x * d.x);
+        if (mode == 4) return normScale * radP * (d.z * d.z);
+        if (mode == 5) return normScale * radP * (d.x * d.x + d.y * d.y) * 0.72;
+        if (mode == 6) return normScale * radP * (d.x * d.x + d.y * d.y + 0.65 * d.z * d.z) * 0.62;
+        if (mode == 7) return normScale * radP * 0.95;
+
+        float radD = (u * u * u) * exp(-1.25 * u) * 0.20 * shellsWave;
+        if (mode == 8) {
+          float clover = 4.0 * d.x * d.x * d.y * d.y;
+          return normScale * radD * clover * 1.8;
+        }
+        if (mode == 9) {
+          float dz2 = (3.0 * d.z * d.z - 1.0);
+          return normScale * radD * (dz2 * dz2) * 0.45;
+        }
+        if (mode == 10) {
+          float multi = 4.0 * (d.x * d.x * d.y * d.y + d.y * d.y * d.z * d.z + d.x * d.x * d.z * d.z);
+          return normScale * radD * multi * 1.1;
+        }
+        if (mode == 11) return normScale * radD * 0.72;
+
+        float radF = (u * u * u * u) * exp(-1.35 * u) * 0.14 * shellsWave;
+        if (mode == 12) {
+          float fxyz = d.x * d.y * d.z;
+          float fz3 = d.z * (5.0 * d.z * d.z - 3.0);
+          return normScale * radF * (18.0 * fxyz * fxyz + 0.25 * fz3 * fz3);
+        }
+        return normScale * radF * 0.68;
       }
 
+
       void sampleField(vec3 p, float t, out float cloud, out float lumps, out float core) {
-        float psiSq = evalOrbital(p, uA0, t, uMode);
+        float psiSq = evalOrbital(p, uA0, uMode, uShell);
         float smear = fbm(p * 6.5 + vec3(0.0, t * 0.22, -t * 0.17)) - 0.5;
         float nA = fbm(p * 11.5 - vec3(t * 0.31, -t * 0.19, t * 0.27));
         float nB = noise(p * 23.0 + vec3(-t * 0.55, t * 0.43, t * 0.37));
         float rawLumps = smoothstep(0.56, 0.78, nA) * smoothstep(0.35, 0.85, nB);
-        float coreGain = (uMode == 1 || uMode == 9) ? 1.40 : 1.0;
+        float coreGain = (uMode == 1 || uMode == 7 || uMode == 11 || uMode == 13) ? 1.45 : 1.0;
 
         cloud = max(0.0, psiSq * (1.0 + smear * 0.75 * uVac));
         lumps = rawLumps * psiSq * 1.9 * uVac;
@@ -334,24 +354,12 @@
         vec3 ro = camRot * vec3(0.0, 0.0, uDist);
         vec3 rd = normalize(camRot * vec3(uv, -1.65));
 
-        float bound = max(1.6, uA0 * (uMode >= 2 ? 7.4 : 5.2));
+        float bound = max(1.8, uA0 * (2.6 + float(uShell) * 1.35));
         vec2 span = intersectSphere(ro, rd, bound);
 
-        vec3 baseTint = vec3(0.30, 0.62, 1.00);
-        vec3 lumpTint = vec3(0.88, 0.72, 1.00);
-        vec3 coreTint = vec3(1.00, 0.96, 0.88);
-
-        if (uMode == 1)      { baseTint = vec3(1.00, 0.68, 0.26); lumpTint = vec3(1.00, 0.86, 0.52); }
-        else if (uMode == 2) { baseTint = vec3(0.44, 0.86, 1.00); lumpTint = vec3(0.76, 0.66, 1.00); }
-        else if (uMode == 3) { baseTint = vec3(0.38, 0.92, 0.74); lumpTint = vec3(0.96, 0.84, 0.48); }
-        else if (uMode == 4) { baseTint = vec3(0.76, 0.48, 1.00); lumpTint = vec3(0.96, 0.72, 1.00); }
-        else if (uMode == 5) { baseTint = vec3(1.00, 0.45, 0.62); lumpTint = vec3(1.00, 0.80, 0.66); }
-        else if (uMode == 6) { baseTint = vec3(0.28, 0.84, 0.88); lumpTint = vec3(0.68, 0.96, 0.86); }
-        else if (uMode == 7) { baseTint = vec3(1.00, 0.36, 0.22); lumpTint = vec3(1.00, 0.76, 0.30); }
-        else if (uMode == 8) { baseTint = vec3(0.58, 0.94, 0.36); lumpTint = vec3(0.90, 0.98, 0.56); }
-        else if (uMode == 9) { baseTint = vec3(0.68, 0.38, 1.00); lumpTint = vec3(0.45, 0.85, 1.00); }
-
+        vec3 coreTint = vec3(1.00, 0.96, 0.90);
         vec3 accum = vec3(0.0);
+
         if (span.x < span.y) {
           float t0 = max(0.0, span.x);
           float t1 = span.y;
@@ -363,7 +371,7 @@
             vec3 p = ro + rd * s;
             float cloud, lumps, core;
             sampleField(p, uTime, cloud, lumps, core);
-            accum += (baseTint * cloud * 0.95 + lumpTint * lumps * 1.15 + coreTint * core * 2.20) * dt;
+            accum += (uBaseCol * cloud * 0.95 + uLumpCol * lumps * 1.15 + coreTint * core * 2.20) * dt;
           }
         }
         vec3 col = 1.0 - exp(-accum * uExp);
@@ -392,50 +400,217 @@
     gl.useProgram(prog);
 
     const loc = {
-      res:  gl.getUniformLocation(prog, "uRes"),
-      time: gl.getUniformLocation(prog, "uTime"),
-      rot:  gl.getUniformLocation(prog, "uRot"),
-      dist: gl.getUniformLocation(prog, "uDist"),
-      a0:   gl.getUniformLocation(prog, "uA0"),
-      core: gl.getUniformLocation(prog, "uCore"),
-      vac:  gl.getUniformLocation(prog, "uVac"),
-      exp:  gl.getUniformLocation(prog, "uExp"),
-      mode: gl.getUniformLocation(prog, "uMode"),
+      res:     gl.getUniformLocation(prog, "uRes"),
+      time:    gl.getUniformLocation(prog, "uTime"),
+      rot:     gl.getUniformLocation(prog, "uRot"),
+      dist:    gl.getUniformLocation(prog, "uDist"),
+      a0:      gl.getUniformLocation(prog, "uA0"),
+      core:    gl.getUniformLocation(prog, "uCore"),
+      vac:     gl.getUniformLocation(prog, "uVac"),
+      exp:     gl.getUniformLocation(prog, "uExp"),
+      mode:    gl.getUniformLocation(prog, "uMode"),
+      shell:   gl.getUniformLocation(prog, "uShell"),
+      baseCol: gl.getUniformLocation(prog, "uBaseCol"),
+      lumpCol: gl.getUniformLocation(prog, "uLumpCol"),
     };
 
     const elements = [
-      { name: "Heliógeno",  sym: "Hl", num: "01", state: "1s¹ · génesis",    etym: "gr. hēlios · engendrador solar",      mode: 0, row: 0, col: 0,  accent: "#7cc4ff" },
-      { name: "Argógeno",   sym: "Ar", num: "02", state: "1s² · reposo",     etym: "gr. argós · inactivo, en reposo",     mode: 1, row: 0, col: 17, accent: "#ffb44c" },
-      { name: "Dinamógeno", sym: "Dn", num: "03", state: "2s¹ · impulso",    etym: "gr. dýnamis · potencia y movimiento", mode: 2, row: 1, col: 0,  accent: "#7ae2ff" },
-      { name: "Diafógeno",  sym: "Df", num: "04", state: "2s² · claridad",   etym: "gr. diaphanḗs · translúcido, ligero", mode: 3, row: 1, col: 1,  accent: "#62ebbd" },
-      { name: "Plektógeno", sym: "Pl", num: "05", state: "2p¹ · tejido y",   etym: "gr. plektós · trenzado estructural",  mode: 4, row: 1, col: 12, accent: "#d39bff" },
-      { name: "Morfógeno",  sym: "Mr", num: "06", state: "2p² · forma x",    etym: "gr. morphḗ · arquitecto de formas",   mode: 5, row: 1, col: 13, accent: "#ff85a1" },
-      { name: "Desmeno",    sym: "Ds", num: "07", state: "2p³ · enlace z",   etym: "gr. desmós · ligadura y vínculo",     mode: 6, row: 1, col: 14, accent: "#64dfdf" },
-      { name: "Kausteno",   sym: "Ks", num: "08", state: "2p⁴ · combustión", etym: "gr. kaustós · abrasador, ígneo",      mode: 7, row: 1, col: 15, accent: "#ff7b54" },
-      { name: "Harpaxeno",  sym: "Hx", num: "09", state: "2p⁵ · captura",    etym: "gr. hárpax · rapaz, que arrebata",    mode: 8, row: 1, col: 16, accent: "#b5e48c" },
-      { name: "Kriptón",    sym: "Kr", num: "10", state: "2p⁶ · oculto",     etym: "gr. kryptós · sellado, oculto",       mode: 9, row: 1, col: 17, accent: "#c77dff" },
+      // --- Periodo 1 (001 - 002) ---
+      { name: "Heliógeno",   sym: "Hl", num: "001", state: "1s¹ · génesis",    etym: "gr. hēlios · engendrador solar",      mode: 0, shell: 1, row: 0, col: 0,  accent: "#7cc4ff" },
+      { name: "Argógeno",    sym: "Ar", num: "002", state: "1s² · reposo",     etym: "gr. argós · inactivo, en reposo",     mode: 1, shell: 1, row: 0, col: 17, accent: "#ffb44c" },
+      // --- Periodo 2 (003 - 010) ---
+      { name: "Dinamógeno",  sym: "Dn", num: "003", state: "2s¹ · impulso",    etym: "gr. dýnamis · potencia y movimiento", mode: 0, shell: 2, row: 1, col: 0,  accent: "#7ae2ff" },
+      { name: "Diafógeno",   sym: "Df", num: "004", state: "2s² · claridad",   etym: "gr. diaphanḗs · translúcido, ligero", mode: 1, shell: 2, row: 1, col: 1,  accent: "#62ebbd" },
+      { name: "Plektógeno",  sym: "Pl", num: "005", state: "2p¹ · tejido y",   etym: "gr. plektós · trenzado estructural",  mode: 2, shell: 2, row: 1, col: 12, accent: "#d39bff" },
+      { name: "Morfógeno",   sym: "Mr", num: "006", state: "2p² · forma x",    etym: "gr. morphḗ · arquitecto de formas",   mode: 3, shell: 2, row: 1, col: 13, accent: "#ff85a1" },
+      { name: "Desmeno",     sym: "Ds", num: "007", state: "2p³ · enlace z",   etym: "gr. desmós · ligadura y vínculo",     mode: 4, shell: 2, row: 1, col: 14, accent: "#64dfdf" },
+      { name: "Kausteno",    sym: "Ks", num: "008", state: "2p⁴ · combustión", etym: "gr. kaustós · abrasador, ígneo",      mode: 5, shell: 2, row: 1, col: 15, accent: "#ff7b54" },
+      { name: "Harpaxeno",   sym: "Hx", num: "009", state: "2p⁵ · captura",    etym: "gr. hárpax · rapaz, que arrebata",    mode: 6, shell: 2, row: 1, col: 16, accent: "#b5e48c" },
+      { name: "Kriptón",     sym: "Kr", num: "010", state: "2p⁶ · oculto",     etym: "gr. kryptós · sellado, oculto",       mode: 7, shell: 2, row: 1, col: 17, accent: "#c77dff" },
+      // --- Periodo 3 (011 - 018) ---
+      { name: "Halógeno",    sym: "Hg", num: "011", state: "3s¹ · salino",     etym: "gr. háls · generador de sal",         mode: 0, shell: 3, row: 2, col: 0,  accent: "#ffd166" },
+      { name: "Aigleno",     sym: "Ai", num: "012", state: "3s² · destello",   etym: "gr. aíglē · fulgor cegador",          mode: 1, shell: 3, row: 2, col: 1,  accent: "#f8f9fa" },
+      { name: "Koufógeno",   sym: "Kf", num: "013", state: "3p¹ · liviano y",  etym: "gr. koûphos · ligero y dúctil",       mode: 2, shell: 3, row: 2, col: 12, accent: "#a8dadc" },
+      { name: "Lithógeno",   sym: "Lt", num: "014", state: "3p² · matriz x",   etym: "gr. líthos · cimiento pétreo",        mode: 3, shell: 3, row: 2, col: 13, accent: "#8d99ae" },
+      { name: "Phosforo",    sym: "Ph", num: "015", state: "3p³ · lumbre z",   etym: "gr. phōsphóros · portador de luz",    mode: 4, shell: 3, row: 2, col: 14, accent: "#ff9f1c" },
+      { name: "Theion",      sym: "Th", num: "016", state: "3p⁴ · vapor",      etym: "gr. theîon · humo divino",            mode: 5, shell: 3, row: 2, col: 15, accent: "#e9c46a" },
+      { name: "Chlorono",    sym: "Ch", num: "017", state: "3p⁵ · verdor",     etym: "gr. chlōrós · aliento verde pálido",  mode: 6, shell: 3, row: 2, col: 16, accent: "#80ed99" },
+      { name: "Aergón",      sym: "Ae", num: "018", state: "3p⁶ · inerte",     etym: "gr. aergós · reposo absoluto",        mode: 7, shell: 3, row: 2, col: 17, accent: "#9d4edd" },
+      // --- Periodo 4 inicio (019 - 020) ---
+      { name: "Kalieno",     sym: "Kl", num: "019", state: "4s¹ · ceniza",     etym: "gr. káli · álcali vegetal",           mode: 0, shell: 4, row: 3, col: 0,  accent: "#ff70a6" },
+      { name: "Titanolito",  sym: "Tn", num: "020", state: "4s² · calizo",     etym: "gr. títanos · cal y osamenta",        mode: 1, shell: 4, row: 3, col: 1,  accent: "#ff9770" },
+
+
+
+      // --- Periodo 4: Bloque 3d y 4p (021 - 036) ---
+      { name: "Skandeno",    sym: "Sk", num: "021", state: "3d¹ · trébol",     etym: "gr. skándalon · umbral de transición", mode: 8,  shell: 4, row: 3, col: 2,  accent: "#90e0ef" },
+      { name: "Titaneno",    sym: "Tt", num: "022", state: "3d² · trébol",     etym: "gr. titán · fuerza primordial",        mode: 8,  shell: 4, row: 3, col: 3,  accent: "#adb5bd" },
+      { name: "Kallieno",    sym: "Ka", num: "023", state: "3d³ · toroide",    etym: "gr. kállos · belleza cromática",       mode: 9,  shell: 4, row: 3, col: 4,  accent: "#ff9e00" },
+      { name: "Chrómeno",    sym: "Cr", num: "024", state: "3d⁵ · esfera d",   etym: "gr. chrôma · espectro puro",           mode: 11, shell: 4, row: 3, col: 5,  accent: "#5e60ce" },
+      { name: "Manganeno",   sym: "Mn", num: "025", state: "3d⁵ · temple",     etym: "gr. mánganon · artificio de temple",   mode: 11, shell: 4, row: 3, col: 6,  accent: "#f72585" },
+      { name: "Sidereno",    sym: "Sd", num: "026", state: "3d⁶ · núcleo",     etym: "gr. sídēros · hierro telúrico",        mode: 10, shell: 4, row: 3, col: 7,  accent: "#e63946" },
+      { name: "Kobalteno",   sym: "Kb", num: "027", state: "3d⁷ · cobalto",    etym: "gr. kóbalos · duende de mina",         mode: 10, shell: 4, row: 3, col: 8,  accent: "#3a86ff" },
+      { name: "Nikeleno",    sym: "Nk", num: "028", state: "3d⁸ · brillo",     etym: "gr. níkē · lustre invicto",            mode: 10, shell: 4, row: 3, col: 9,  accent: "#8ac926" },
+      { name: "Chalkeno",    sym: "Ck", num: "029", state: "3d¹⁰ · esfera d",  etym: "gr. chalkós · cobre primordial",       mode: 11, shell: 4, row: 3, col: 10, accent: "#e07a5f" },
+      { name: "Sphairo",     sym: "Sp", num: "030", state: "4s² · esfera s",   etym: "gr. sphaîra · esfera plena",           mode: 1,  shell: 4, row: 3, col: 11, accent: "#81b29a" },
+      { name: "Tektógeno",   sym: "Tk", num: "031", state: "4p¹ · fusión y",   etym: "gr. tēktós · fundible en la mano",     mode: 2,  shell: 4, row: 3, col: 12, accent: "#a2d2ff" },
+      { name: "Krystalleno", sym: "Ky", num: "032", state: "4p² · retícula x", etym: "gr. krýstallos · cristal semiconductor",mode: 3, shell: 4, row: 3, col: 13, accent: "#b8c0ff" },
+      { name: "Arseniko",    sym: "As", num: "033", state: "4p³ · esfera p",   etym: "gr. arsenikón · temple viril",         mode: 4,  shell: 4, row: 3, col: 14, accent: "#f2cc8f" },
+      { name: "Seleneno",    sym: "Sl", num: "034", state: "4p⁴ · lunar",      etym: "gr. selḗnē · brillo lunar",            mode: 5,  shell: 4, row: 3, col: 15, accent: "#ff758f" },
+      { name: "Bromeno",     sym: "Bm", num: "035", state: "4p⁵ · hedor",      etym: "gr. brômos · vapor acre",              mode: 6,  shell: 4, row: 3, col: 16, accent: "#d00000" },
+      { name: "Xenón",       sym: "Xn", num: "036", state: "4p⁶ · esfera p",   etym: "gr. xénos · el forastero oculto",      mode: 7,  shell: 4, row: 3, col: 17, accent: "#4ea8de" },
+
+      // --- Periodo 5: Inicio (037 - 042) ---
+      { name: "Porphyreno",  sym: "Pr", num: "037", state: "5s¹ · púrpura",    etym: "gr. porphýra · llama carmesí",         mode: 0,  shell: 5, row: 4, col: 0,  accent: "#c9184a" },
+      { name: "Strontio",    sym: "St", num: "038", state: "5s² · esfera s",   etym: "gr. stróngylos · núcleo redondo",      mode: 1,  shell: 5, row: 4, col: 1,  accent: "#ff9f1c" },
+      { name: "Leukeno",     sym: "Lk", num: "039", state: "4d¹ · trébol",     etym: "gr. leukós · blancura mineral",        mode: 8,  shell: 5, row: 4, col: 2,  accent: "#e9ecef" },
+      { name: "Hyakintheno", sym: "Hk", num: "040", state: "4d² · trébol",     etym: "gr. hyákinthos · gema refringente",    mode: 8,  shell: 5, row: 4, col: 3,  accent: "#48cae4" },
+      { name: "Tantaleno",   sym: "Tl", num: "041", state: "4d⁴ · toroide",    etym: "gr. tálanton · equilibrio tenaz",      mode: 9,  shell: 5, row: 4, col: 4,  accent: "#90be6d" },
+      { name: "Molybdeno",   sym: "Mb", num: "042", state: "4d⁵ · esfera d",   etym: "gr. mólybdos · peso plúmbeo",          mode: 11, shell: 5, row: 4, col: 5,  accent: "#72efdd" },
+
+
+      // --- Periodo 5: Resto (043 - 054) ---
+      { name: "Techneteno",  sym: "Tc", num: "043", state: "4d⁵ · síntesis",   etym: "gr. technētós · forjado por artificio", mode: 11, shell: 5, row: 4, col: 6,  accent: "#4cc9f0" },
+      { name: "Kyaneno",     sym: "Kn", num: "044", state: "4d⁷ · azulado",    etym: "gr. kýanos · esmalte azul profundo",    mode: 10, shell: 5, row: 4, col: 7,  accent: "#4361ee" },
+      { name: "Rhodeno",     sym: "Rh", num: "045", state: "4d⁸ · rosáceo",    etym: "gr. rhódon · sal rosada",              mode: 10, shell: 5, row: 4, col: 8,  accent: "#ff758f" },
+      { name: "Palladeno",   sym: "Pd", num: "046", state: "4d¹⁰ · noble d",   etym: "gr. pállō · escudo catalítico",        mode: 11, shell: 5, row: 4, col: 9,  accent: "#ced4da" },
+      { name: "Argyreno",    sym: "Ag", num: "047", state: "4d¹⁰ · esfera d",  etym: "gr. árgyros · fulgor argénteo",        mode: 11, shell: 5, row: 4, col: 10, accent: "#e2ece9" },
+      { name: "Kadmio",      sym: "Kd", num: "048", state: "5s² · esfera s",   etym: "gr. kadmeía · tierra calamina",        mode: 1,  shell: 5, row: 4, col: 11, accent: "#ffd166" },
+      { name: "Indigogeno",  sym: "In", num: "049", state: "5p¹ · añil y",     etym: "gr. indikón · línea espectral añil",    mode: 2,  shell: 5, row: 4, col: 12, accent: "#5e60ce" },
+      { name: "Kassitero",   sym: "Kt", num: "050", state: "5p² · aleación x", etym: "gr. kassíteros · estaño de bronce",    mode: 3,  shell: 5, row: 4, col: 13, accent: "#adb5bd" },
+      { name: "Stibieno",    sym: "Sb", num: "051", state: "5p³ · esfera p",   etym: "gr. stíbi · trazo mineral",            mode: 4,  shell: 5, row: 4, col: 14, accent: "#b8c0ff" },
+      { name: "Chthoneno",   sym: "Ct", num: "052", state: "5p⁴ · telúrico",   etym: "gr. chthón · entraña terrestre",       mode: 5,  shell: 5, row: 4, col: 15, accent: "#bc6c25" },
+      { name: "Iodeno",      sym: "Io", num: "053", state: "5p⁵ · violeta",    etym: "gr. ioeidḗs · vapor violáceo",         mode: 6,  shell: 5, row: 4, col: 16, accent: "#7209b7" },
+      { name: "Lathano",     sym: "Lt", num: "054", state: "5p⁶ · esfera p",   etym: "gr. lathōn · gas inadvertido",         mode: 7,  shell: 5, row: 4, col: 17, accent: "#56cfe1" },
+
+      // --- Periodo 6: Inicio y Bloque 4f (055 - 064) ---
+      { name: "Glaukeno",    sym: "Gl", num: "055", state: "6s¹ · celeste",    etym: "gr. glaukós · llama azul grisácea",    mode: 0,  shell: 6, row: 5, col: 0,  accent: "#4895ef" },
+      { name: "Baryteno",    sym: "Br", num: "056", state: "6s² · esfera s",   etym: "gr. barýs · densidad grave",           mode: 1,  shell: 6, row: 5, col: 1,  accent: "#f4a261" },
+      { name: "Lanthaneno",  sym: "Ln", num: "057", state: "5d¹ · umbral f",   etym: "gr. lanthánō · oculto en la mena",     mode: 8,  shell: 6, row: 7, col: 3,  accent: "#90e0ef" },
+      { name: "Kerauneno",   sym: "Ke", num: "058", state: "4f¹ · chispa",     etym: "gr. keraunós · pedernal ígneo",        mode: 12, shell: 6, row: 7, col: 4,  accent: "#ffb703" },
+      { name: "Praseno",     sym: "Ps", num: "059", state: "4f³ · puerro",     etym: "gr. prásinos · verde gemelo",          mode: 12, shell: 6, row: 7, col: 5,  accent: "#52b788" },
+      { name: "Neodymeno",   sym: "Nd", num: "060", state: "4f⁴ · imán",       etym: "gr. néos + dídymos · nuevo gemelo",    mode: 12, shell: 6, row: 7, col: 6,  accent: "#c77dff" },
+      { name: "Pyropheno",   sym: "Py", num: "061", state: "4f⁵ · ascua",      etym: "gr. pŷr + phérō · portador de fuego",  mode: 12, shell: 6, row: 7, col: 7,  accent: "#ff5400" },
+      { name: "Leukolitho",  sym: "Ll", num: "062", state: "4f⁶ · cristal",    etym: "gr. leukós + líthos · gema clara",     mode: 12, shell: 6, row: 7, col: 8,  accent: "#ffccd5" },
+      { name: "Euryteno",    sym: "Ey", num: "063", state: "4f⁷ · esfera f",   etym: "gr. eurýs · horizonte amplio",         mode: 13, shell: 6, row: 7, col: 9,  accent: "#ff758f" },
+      { name: "Magneteno",   sym: "Mg", num: "064", state: "4f⁷ · imantado",   etym: "gr. mágnēs · piedra atractiva",       mode: 13, shell: 6, row: 7, col: 10, accent: "#4ea8de" },
+
+
+
+      // --- Periodo 6: Cierre 4f, Bloque 5d y 6p (065 - 086) ---
+      { name: "Chloritheno", sym: "Cl", num: "065", state: "4f⁹ · esmeralda",  etym: "gr. chlōrós · fosforescencia verde",   mode: 12, shell: 6, row: 7, col: 11, accent: "#40916c" },
+      { name: "Dysproseno",  sym: "Dp", num: "066", state: "4f¹⁰ · esquivo",   etym: "gr. dysprósitos · difícil de aislar",  mode: 12, shell: 6, row: 7, col: 12, accent: "#00b4d8" },
+      { name: "Xantheno",    sym: "Xt", num: "067", state: "4f¹¹ · áureo",     etym: "gr. xanthós · óxido amarillo",         mode: 12, shell: 6, row: 7, col: 13, accent: "#ffb703" },
+      { name: "Erythren",    sym: "Er", num: "068", state: "4f¹² · carmín",    etym: "gr. erythrós · sal rosada intensa",    mode: 12, shell: 6, row: 7, col: 14, accent: "#ff4d6d" },
+      { name: "Boreano",     sym: "Bo", num: "069", state: "4f¹³ · septentrión",etym: "gr. boréas · límite boreal",          mode: 12, shell: 6, row: 7, col: 15, accent: "#80ffdb" },
+      { name: "Hystero",     sym: "Hs", num: "070", state: "4f¹⁴ · esfera f",  etym: "gr. hýsteros · cierre profundo",       mode: 13, shell: 6, row: 7, col: 16, accent: "#c77dff" },
+      { name: "Pelopeno",    sym: "Pe", num: "071", state: "5d¹ · arcilla",    etym: "gr. pēlós · tierra mineral final",     mode: 8,  shell: 6, row: 7, col: 17, accent: "#90be6d" },
+      { name: "Kymateno",    sym: "Km", num: "072", state: "5d² · estuario",   etym: "gr. kŷma · oleaje marino",             mode: 8,  shell: 6, row: 5, col: 3,  accent: "#4cc9f0" },
+      { name: "Tantalito",   sym: "Ta", num: "073", state: "5d³ · inmerso",    etym: "gr. tálas · resistente al ácido",      mode: 9,  shell: 6, row: 5, col: 4,  accent: "#6c757d" },
+      { name: "Barylitheno", sym: "Bl", num: "074", state: "5d⁴ · filamento",  etym: "gr. barýs + líthos · piedra pesada",   mode: 9,  shell: 6, row: 5, col: 5,  accent: "#f8f9fa" },
+      { name: "Rheneno",     sym: "Rn", num: "075", state: "5d⁵ · corriente",  etym: "gr. rhéō · fluir continuo",            mode: 11, shell: 6, row: 5, col: 6,  accent: "#a2d2ff" },
+      { name: "Osmeno",      sym: "Os", num: "076", state: "5d⁶ · denso",      etym: "gr. osmḗ · volatilidad pungente",      mode: 10, shell: 6, row: 5, col: 7,  accent: "#3a0ca3" },
+      { name: "Irideno",     sym: "Ir", num: "077", state: "5d⁷ · arcoíris",   etym: "gr. îris · espectro policromo",        mode: 10, shell: 6, row: 5, col: 8,  accent: "#f72585" },
+      { name: "Argyrito",    sym: "Ay", num: "078", state: "5d⁹ · nobleza",    etym: "gr. argýrion · metal incorrupto",      mode: 10, shell: 6, row: 5, col: 9,  accent: "#dee2e6" },
+      { name: "Chryseno",    sym: "Ch", num: "079", state: "5d¹⁰ · esfera d",  etym: "gr. chrysós · fulgor solar puro",      mode: 11, shell: 6, row: 5, col: 10, accent: "#ffb703" },
+      { name: "Hydrargyro",  sym: "Hy", num: "080", state: "6s² · esfera s",   etym: "gr. hydrárgyros · plata líquida",      mode: 1,  shell: 6, row: 5, col: 11, accent: "#adb5bd" },
+      { name: "Thalleno",    sym: "Tl", num: "081", state: "6p¹ · brote y",    etym: "gr. thallós · retoño verde espectral", mode: 2,  shell: 6, row: 5, col: 12, accent: "#70e000" },
+      { name: "Molybdito",   sym: "Md", num: "082", state: "6p² · lastre x",   etym: "gr. mólybdos · ancla de densidad",     mode: 3,  shell: 6, row: 5, col: 13, accent: "#495057" },
+      { name: "Bismutho",    sym: "Bm", num: "083", state: "6p³ · esfera p",   etym: "gr. psimýthion · cristal irisado",     mode: 4,  shell: 6, row: 5, col: 14, accent: "#ff9ebb" },
+      { name: "Spintheno",   sym: "Sn", num: "084", state: "6p⁴ · centella",   etym: "gr. spinthḗr · chispa radiante",       mode: 5,  shell: 6, row: 5, col: 15, accent: "#ff7b00" },
+      { name: "Astateno",    sym: "At", num: "085", state: "6p⁵ · inestable",  etym: "gr. ástatos · fugaz, sin reposo",      mode: 6,  shell: 6, row: 5, col: 16, accent: "#9d4edd" },
+      { name: "Aktinón",     sym: "Ak", num: "086", state: "6p⁶ · esfera p",   etym: "gr. aktís · emanación radiante",       mode: 7,  shell: 6, row: 5, col: 17, accent: "#70e000" },
+
+
+
+      // --- Periodo 7: Inicio, Bloque 5f y Transactinidos 6d (087 - 108) ---
+      { name: "Keraunito",   sym: "Kr", num: "087", state: "7s¹ · efímero",    etym: "gr. keraunós · relámpago alcalino",    mode: 0,  shell: 7, row: 6, col: 0,  accent: "#ff4d6d" },
+      { name: "Radieno",     sym: "Rd", num: "088", state: "7s² · esfera s",   etym: "gr. rhádios · fulgor espontáneo",      mode: 1,  shell: 7, row: 6, col: 1,  accent: "#9ef01a" },
+      { name: "Aktineno",    sym: "Ac", num: "089", state: "6d¹ · rayo",       etym: "gr. aktís · haz energético inicial",   mode: 8,  shell: 7, row: 8, col: 3,  accent: "#48cae4" },
+      { name: "Bronteno",    sym: "Br", num: "090", state: "6d² · trueno",     etym: "gr. brontḗ · vigor celeste",           mode: 8,  shell: 7, row: 8, col: 4,  accent: "#90e0ef" },
+      { name: "Protaktino",  sym: "Pa", num: "091", state: "5f² · precursor",  etym: "gr. prôtos + aktís · rayo primario",  mode: 12, shell: 7, row: 8, col: 5,  accent: "#00b4d8" },
+      { name: "Ouraneno",    sym: "Ou", num: "092", state: "5f³ · bóveda",     etym: "gr. ouranós · fisión celeste",        mode: 12, shell: 7, row: 8, col: 6,  accent: "#38b000" },
+      { name: "Pelageno",    sym: "Pg", num: "093", state: "5f⁴ · abismo",     etym: "gr. pélagos · profundidad oceánica",   mode: 12, shell: 7, row: 8, col: 7,  accent: "#0077b6" },
+      { name: "Plouteno",    sym: "Pt", num: "094", state: "5f⁶ · riqueza",    etym: "gr. ploûtos · caudal subterráneo",     mode: 12, shell: 7, row: 8, col: 8,  accent: "#ff5400" },
+      { name: "Amereno",     sym: "Am", num: "095", state: "5f⁷ · esfera f",   etym: "gr. ámeros · sin reposo estable",      mode: 13, shell: 7, row: 8, col: 9,  accent: "#ff6d00" },
+      { name: "Kyrano",      sym: "Ky", num: "096", state: "5f⁷ · soberano",   etym: "gr. kýrios · núcleo dominante",        mode: 13, shell: 7, row: 8, col: 10, accent: "#b5179e" },
+      { name: "Dendreno",    sym: "Dd", num: "097", state: "5f⁹ · bosque",     etym: "gr. déndron · ramificación nuclear",   mode: 12, shell: 7, row: 8, col: 11, accent: "#52b788" },
+      { name: "Kalliphoro",  sym: "Kl", num: "098", state: "5f¹⁰ · fértil",    etym: "gr. kállos + phérō · emisión fértil",  mode: 12, shell: 7, row: 8, col: 12, accent: "#ffb703" },
+      { name: "Monolitho",   sym: "Ml", num: "099", state: "5f¹¹ · unidad",    etym: "gr. mónos + líthos · piedra única",    mode: 12, shell: 7, row: 8, col: 13, accent: "#4cc9f0" },
+      { name: "Kleistheno",  sym: "Ks", num: "100", state: "5f¹² · cerrojo",   etym: "gr. kleistós · umbral de síntesis",    mode: 12, shell: 7, row: 8, col: 14, accent: "#7209b7" },
+      { name: "Taxinomo",    sym: "Tx", num: "101", state: "5f¹³ · orden",     etym: "gr. táxis + nómos · ley periódica",    mode: 12, shell: 7, row: 8, col: 15, accent: "#f72585" },
+      { name: "Noeteno",     sym: "Nt", num: "102", state: "5f¹⁴ · esfera f",  etym: "gr. nóos · síntesis del intelecto",    mode: 13, shell: 7, row: 8, col: 16, accent: "#9b5de5" },
+      { name: "Daphneno",    sym: "Dp", num: "103", state: "7p¹ · laurel",     etym: "gr. dáphnē · corona de cierre f",      mode: 2,  shell: 7, row: 8, col: 17, accent: "#80ed99" },
+      { name: "Kymatito",    sym: "Km", num: "104", state: "6d² · pulso",      etym: "gr. kŷma · onda transactinida",        mode: 8,  shell: 7, row: 6, col: 3,  accent: "#4895ef" },
+      { name: "Stheneno",    sym: "Sn", num: "105", state: "6d³ · vigor",      etym: "gr. sthénos · fuerza de cohesión",     mode: 9,  shell: 7, row: 6, col: 4,  accent: "#56cfe1" },
+      { name: "Aigideno",    sym: "Ag", num: "106", state: "6d⁴ · égida",      etym: "gr. aigís · coraza nuclear",           mode: 9,  shell: 7, row: 6, col: 5,  accent: "#64dfdf" },
+      { name: "Boreito",     sym: "Bo", num: "107", state: "6d⁵ · vértice",    etym: "gr. boréas · ráfaga extrema",          mode: 11, shell: 7, row: 6, col: 6,  accent: "#72efdd" },
+      { name: "Hasseno",     sym: "Hs", num: "108", state: "6d⁶ · densidad",   etym: "gr. ásson · proximidad compacta",      mode: 10, shell: 7, row: 6, col: 7,  accent: "#80ffdb" },
+
+
+      // --- Periodo 7: Elementos Superpesados Finales (109 - 118) ---
+      { name: "Metreno",     sym: "Mt", num: "109", state: "6d⁷ · medida",     etym: "gr. métron · límite de escala",        mode: 10, shell: 7, row: 6, col: 8,  accent: "#b8c0ff" },
+      { name: "Dynamito",    sym: "Dm", num: "110", state: "6d⁹ · tensión",    etym: "gr. dýnamis · impulso efímero",       mode: 10, shell: 7, row: 6, col: 9,  accent: "#c8b6ff" },
+      { name: "Rhoeno",      sym: "Rh", num: "111", state: "6d¹⁰ · esfera d",  etym: "gr. rhóos · flujo radiante",          mode: 11, shell: 7, row: 6, col: 10, accent: "#00bbf9" },
+      { name: "Koprón",      sym: "Kp", num: "112", state: "7s² · esfera s",   etym: "gr. kópros · núcleo pesado",           mode: 1,  shell: 7, row: 6, col: 11, accent: "#00f5d4" },
+      { name: "Helikeno",    sym: "Hk", num: "113", state: "7p¹ · espiral y",  etym: "gr. hélix · giro de capa",            mode: 2,  shell: 7, row: 6, col: 12, accent: "#ff70a6" },
+      { name: "Pterón",      sym: "Pt", num: "114", state: "7p² · ala x",      etym: "gr. pterón · islote de estabilidad",   mode: 3,  shell: 7, row: 6, col: 13, accent: "#ff9770" },
+      { name: "Mesono",      sym: "Ms", num: "115", state: "7p³ · esfera p",   etym: "gr. mésos · frontera intermedia",     mode: 4,  shell: 7, row: 6, col: 14, accent: "#f15bb5" },
+      { name: "Eudoxeno",    sym: "Ex", num: "116", state: "7p⁴ · esplendor",  etym: "gr. eúdoxos · brillo fugaz",          mode: 5,  shell: 7, row: 6, col: 15, accent: "#ff9e00" },
+      { name: "Krateno",     sym: "Kt", num: "117", state: "7p⁵ · dominio",    etym: "gr. krátos · ligadura extrema",       mode: 6,  shell: 7, row: 6, col: 16, accent: "#9b5de5" },
+      { name: "Ogkón",       sym: "Og", num: "118", state: "7p⁶ · esfera p",   etym: "gr. ógkos · masa terminal",           mode: 7,  shell: 7, row: 6, col: 17, accent: "#fee440" }
     ];
 
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
 
     function hasCell(r, c) {
       if (r === 0) return c === 0 || c === 17;
       if (r === 1 || r === 2) return c <= 1 || c >= 12;
-      return true;
+      if (r >= 3 && r <= 6) return true;
+      if (r === 7 || r === 8) return c >= 3 && c <= 16;
+      return false;
     }
 
     const ptable = document.getElementById("ptable");
     const cellMap = new Map();
-    for (let r = 0; r < 4; r++) {
+    for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 18; c++) {
         const active = hasCell(r, c);
         const el = document.createElement("span");
         el.className = active ? "cell" : "cell gap";
+        if (r === 7) el.style.marginTop = "4px";
         ptable.appendChild(el);
         if (active) cellMap.set(r + "," + c, el);
       }
     }
 
-    const state = { index: 0, rotX: 0.35, rotY: 0.22, dist: 2.35, a0: 0.21, core: 3.35, vac: 1.50, exp: 0.75 };
+    elements.forEach((item, idx) => {
+      const cell = cellMap.get(item.row + "," + item.col);
+      if (cell) {
+        cell.title = `${item.num} · ${item.name} (${item.state})`;
+        cell.addEventListener("click", () => {
+          state.index = idx;
+          renderElement();
+        });
+      }
+    });
+
+
+    const state = {
+      index: 0,
+      rotX: 0.35,
+      rotY: 0.22,
+      dist: 2.35,
+      a0: 0.21,
+      core: 3.35,
+      vac: 1.50,
+      exp: 0.75,
+      baseRgb: [0.48, 0.77, 1.0],
+      lumpRgb: [0.85, 0.92, 1.0]
+    };
 
     const ui = {
       name: document.getElementById("el-name"),
@@ -448,7 +623,7 @@
 
     function renderElement() {
       const item = elements[state.index];
-      state.dist = item.mode >= 2 ? 4.4 : 2.35;
+      state.dist = item.shell > 1 ? 2.6 + item.shell * 0.55 : 2.35;
       ui.name.innerHTML = `${item.name} <span class="el-sym">${item.sym}</span>`;
       ui.num.textContent = item.num;
       ui.desc.textContent = item.state;
@@ -456,19 +631,52 @@
       ui.prev.disabled = state.index === 0;
       ui.next.disabled = state.index === elements.length - 1;
       document.documentElement.style.setProperty("--accent", item.accent);
+
+      const rgb = hexToRgb(item.accent);
+      state.baseRgb = rgb;
+      state.lumpRgb = [
+        Math.min(1.0, rgb[0] * 0.75 + 0.35),
+        Math.min(1.0, rgb[1] * 0.75 + 0.35),
+        Math.min(1.0, rgb[2] * 0.75 + 0.35)
+      ];
+
       cellMap.forEach((node) => node.classList.remove("lit"));
       const activeCell = cellMap.get(item.row + "," + item.col);
       if (activeCell) activeCell.classList.add("lit");
     }
 
+    ui.prev.addEventListener("click", () => {
+      if (state.index > 0) {
+        state.index -= 1;
+        renderElement();
+      }
+    });
 
-    ui.prev.addEventListener("click", () => { if (state.index > 0) { state.index -= 1; renderElement(); } });
-    ui.next.addEventListener("click", () => { if (state.index < elements.length - 1) { state.index += 1; renderElement(); } });
+    ui.next.addEventListener("click", () => {
+      if (state.index < elements.length - 1) {
+        state.index += 1;
+        renderElement();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && state.index > 0) {
+        state.index -= 1;
+        renderElement();
+      }
+      if (e.key === "ArrowRight" && state.index < elements.length - 1) {
+        state.index += 1;
+        renderElement();
+      }
+    });
 
     function bindSlider(id, key) {
       const input = document.getElementById(id);
       const out = document.getElementById("v-" + id);
-      const sync = () => { state[key] = parseFloat(input.value); out.textContent = state[key].toFixed(2); };
+      const sync = () => {
+        state[key] = parseFloat(input.value);
+        out.textContent = state[key].toFixed(2);
+      };
       input.addEventListener("input", sync);
       sync();
     }
@@ -480,18 +688,28 @@
     renderElement();
 
     let dragging = false, lastX = 0, lastY = 0;
-    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
     canvas.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       state.rotX -= (e.clientX - lastX) * 0.007;
       state.rotY = Math.max(-1.45, Math.min(1.45, state.rotY - (e.clientY - lastY) * 0.007));
-      lastX = e.clientX; lastY = e.clientY;
+      lastX = e.clientX;
+      lastY = e.clientY;
     });
+
     canvas.addEventListener("pointerup", () => { dragging = false; });
     canvas.addEventListener("pointercancel", () => { dragging = false; });
+
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
-      state.dist = Math.max(1.15, Math.min(8.0, state.dist + e.deltaY * 0.0015));
+      state.dist = Math.max(1.15, Math.min(11.0, state.dist + e.deltaY * 0.002));
     }, { passive: false });
 
     const vao = gl.createVertexArray();
@@ -501,12 +719,16 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.floor(window.innerWidth * dpr));
       const h = Math.max(1, Math.floor(window.innerHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
       gl.viewport(0, 0, w, h);
     }
 
     function frame(ms) {
       resize();
+      const item = elements[state.index];
       gl.uniform2f(loc.res, canvas.width, canvas.height);
       gl.uniform1f(loc.time, ms * 0.001);
       gl.uniform2f(loc.rot, state.rotX, state.rotY);
@@ -515,7 +737,10 @@
       gl.uniform1f(loc.core, state.core);
       gl.uniform1f(loc.vac, state.vac);
       gl.uniform1f(loc.exp, state.exp);
-      gl.uniform1i(loc.mode, elements[state.index].mode);
+      gl.uniform1i(loc.mode, item.mode);
+      gl.uniform1i(loc.shell, item.shell);
+      gl.uniform3f(loc.baseCol, state.baseRgb[0], state.baseRgb[1], state.baseRgb[2]);
+      gl.uniform3f(loc.lumpCol, state.lumpRgb[0], state.lumpRgb[1], state.lumpRgb[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       requestAnimationFrame(frame);
     }
