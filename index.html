@@ -30,11 +30,24 @@
       cursor: grab;
     }
     canvas:active { cursor: grabbing; }
+
+
+
+
+
+
+
+
+
+
+
+
     .hud {
       position: fixed;
       top: 16px;
       left: 16px;
-      width: 302px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
       padding: 14px 16px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -109,16 +122,38 @@
     }
     .cell {
       aspect-ratio: 1;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(232, 237, 247, 0.85);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.04em;
       cursor: pointer;
+      user-select: none;
     }
-    .cell:hover { background: rgba(255, 255, 255, 0.38); }
+    .cell:hover {
+      background: rgba(255, 255, 255, 0.32);
+      color: #fff;
+    }
     .cell.gap { background: transparent; cursor: default; }
     .cell.lit {
       background: var(--accent) !important;
+      color: #05070c !important;
+      font-weight: 800;
       box-shadow: 0 0 8px var(--accent);
     }
+
+
+
+
+
+
+
+
     label {
       display: block;
       margin-top: 8px;
@@ -462,7 +497,7 @@
       { name: "Strontio",    sym: "St", num: "038", state: "5s² · esfera s",   etym: "gr. stróngylos · núcleo redondo",      mode: 1,  shell: 5, row: 4, col: 1,  accent: "#ff9f1c" },
       { name: "Leukeno",     sym: "Lk", num: "039", state: "4d¹ · trébol",     etym: "gr. leukós · blancura mineral",        mode: 8,  shell: 5, row: 4, col: 2,  accent: "#e9ecef" },
       { name: "Hyakintheno", sym: "Hk", num: "040", state: "4d² · trébol",     etym: "gr. hyákinthos · gema refringente",    mode: 8,  shell: 5, row: 4, col: 3,  accent: "#48cae4" },
-      { name: "Tantaleno",   sym: "Tl", num: "041", state: "4d⁴ · toroide",    etym: "gr. tálanton · equilibrio tenaz",      mode: 9,  shell: 5, row: 4, col: 4,  accent: "#90be6d" },
+      { name: "Tantaleno",   sym: "To", num: "041", state: "4d⁴ · toroide",    etym: "gr. tálanton · equilibrio tenaz",      mode: 9,  shell: 5, row: 4, col: 4,  accent: "#90be6d" },
       { name: "Molybdeno",   sym: "Mb", num: "042", state: "4d⁵ · esfera d",   etym: "gr. mólybdos · peso plúmbeo",          mode: 11, shell: 5, row: 4, col: 5,  accent: "#72efdd" },
 
       // --- Periodo 5 resto (043 - 054) ---
@@ -505,7 +540,8 @@
       { name: "Argyrito",    sym: "Ay", num: "078", state: "5d⁹ · nobleza",    etym: "gr. argýrion · metal incorrupto",      mode: 10, shell: 6, row: 5, col: 9,  accent: "#dee2e6" },
       { name: "Chryseno",    sym: "Cs", num: "079", state: "5d¹⁰ · esfera d",  etym: "gr. chrysós · fulgor solar puro",      mode: 11, shell: 6, row: 5, col: 10, accent: "#ffb703" },
       { name: "Hydrargyro",  sym: "Hy", num: "080", state: "6s² · esfera s",   etym: "gr. hydrárgyros · plata líquida",      mode: 1,  shell: 6, row: 5, col: 11, accent: "#adb5bd" },
-      { name: "Thalleno",    sym: "Tl", num: "081", state: "6p¹ · brote y",    etym: "gr. thallós · retoño verde espectral", mode: 2,  shell: 6, row: 5, col: 12, accent: "#70e000" },
+
+      { name: "Thalleno",    sym: "To", num: "081", state: "6p¹ · brote y",    etym: "gr. thallós · retoño verde espectral", mode: 2,  shell: 6, row: 5, col: 12, accent: "#70e000" },
       { name: "Molybdito",   sym: "Md", num: "082", state: "6p² · lastre x",   etym: "gr. mólybdos · ancla de densidad",     mode: 3,  shell: 6, row: 5, col: 13, accent: "#495057" },
 
 
@@ -523,15 +559,15 @@
       { name: "Pelageno",    sym: "Pg", num: "093", state: "5f⁴ · abismo",     etym: "gr. pélagos · profundidad oceánica",   mode: 12, shell: 7, row: 8, col: 7,  accent: "#0077b6" },
       { name: "Plouteno",    sym: "Pt", num: "094", state: "5f⁶ · riqueza",    etym: "gr. ploûtos · caudal subterráneo",     mode: 12, shell: 7, row: 8, col: 8,  accent: "#ff5400" },
       { name: "Amereno",     sym: "Am", num: "095", state: "5f⁷ · esfera f",   etym: "gr. ámeros · sin reposo estable",      mode: 13, shell: 7, row: 8, col: 9,  accent: "#ff6d00" },
-      { name: "Kyrano",      sym: "Ky", num: "096", state: "5f⁷ · soberano",   etym: "gr. kýrios · núcleo dominante",        mode: 13, shell: 7, row: 8, col: 10, accent: "#b5179e" },
+      { name: "Kyrano",      sym: "Yr", num: "096", state: "5f⁷ · soberano",   etym: "gr. kýrios · núcleo dominante",        mode: 13, shell: 7, row: 8, col: 10, accent: "#b5179e" },
       { name: "Dendreno",    sym: "Dd", num: "097", state: "5f⁹ · bosque",     etym: "gr. déndron · ramificación nuclear",   mode: 12, shell: 7, row: 8, col: 11, accent: "#52b788" },
       { name: "Kalliphoro",  sym: "Kp", num: "098", state: "5f¹⁰ · fértil",    etym: "gr. kállos + phérō · emisión fértil",  mode: 12, shell: 7, row: 8, col: 12, accent: "#ffb703" },
       { name: "Monolitho",   sym: "Ml", num: "099", state: "5f¹¹ · unidad",    etym: "gr. mónos + líthos · piedra única",    mode: 12, shell: 7, row: 8, col: 13, accent: "#4cc9f0" },
-      { name: "Kleistheno",  sym: "Ks", num: "100", state: "5f¹² · cerrojo",   etym: "gr. kleistós · umbral de síntesis",    mode: 12, shell: 7, row: 8, col: 14, accent: "#7209b7" },
+      { name: "Kleistheno",  sym: "Ki", num: "100", state: "5f¹² · cerrojo",   etym: "gr. kleistós · umbral de síntesis",    mode: 12, shell: 7, row: 8, col: 14, accent: "#7209b7" },
       { name: "Taxinomo",    sym: "Tx", num: "101", state: "5f¹³ · orden",     etym: "gr. táxis + nómos · ley periódica",    mode: 12, shell: 7, row: 8, col: 15, accent: "#f72585" },
       { name: "Noeteno",     sym: "Nt", num: "102", state: "5f¹⁴ · esfera f",  etym: "gr. nóos · síntesis del intelecto",    mode: 13, shell: 7, row: 8, col: 16, accent: "#9b5de5" },
-      { name: "Daphneno",    sym: "Dn", num: "103", state: "7p¹ · laurel",     etym: "gr. dáphnē · corona de cierre f",      mode: 2,  shell: 7, row: 8, col: 17, accent: "#80ed99" },
-      { name: "Kymatito",    sym: "Km", num: "104", state: "6d² · pulso",      etym: "gr. kŷma · onda transactinida",        mode: 8,  shell: 7, row: 6, col: 3,  accent: "#4895ef" },
+      { name: "Daphneno",    sym: "Da", num: "103", state: "7p¹ · laurel",     etym: "gr. dáphnē · corona de cierre f",      mode: 2,  shell: 7, row: 8, col: 17, accent: "#80ed99" },
+      { name: "Kymatito",    sym: "Ym", num: "104", state: "6d² · pulso",      etym: "gr. kŷma · onda transactinida",        mode: 8,  shell: 7, row: 6, col: 3,  accent: "#4895ef" },
       { name: "Stheneno",    sym: "Sh", num: "105", state: "6d³ · vigor",      etym: "gr. sthénos · fuerza de cohesión",     mode: 9,  shell: 7, row: 6, col: 4,  accent: "#56cfe1" },
       { name: "Aigideno",    sym: "Ad", num: "106", state: "6d⁴ · égida",      etym: "gr. aigís · coraza nuclear",           mode: 9,  shell: 7, row: 6, col: 5,  accent: "#64dfdf" },
       { name: "Boreito",     sym: "Bi", num: "107", state: "6d⁵ · vértice",    etym: "gr. boréas · ráfaga extrema",          mode: 11, shell: 7, row: 6, col: 6,  accent: "#72efdd" },
@@ -541,13 +577,12 @@
       { name: "Rhoeno",      sym: "Ro", num: "111", state: "6d¹⁰ · esfera d",  etym: "gr. rhóos · flujo radiante",          mode: 11, shell: 7, row: 6, col: 10, accent: "#00bbf9" },
       { name: "Koprón",      sym: "Ko", num: "112", state: "7s² · esfera s",   etym: "gr. kópros · núcleo pesado",           mode: 1,  shell: 7, row: 6, col: 11, accent: "#00f5d4" },
       { name: "Helikeno",    sym: "He", num: "113", state: "7p¹ · espiral y",  etym: "gr. hélix · giro de capa",            mode: 2,  shell: 7, row: 6, col: 12, accent: "#ff70a6" },
-      { name: "Pterón",      sym: "Pe", num: "114", state: "7p² · ala x",      etym: "gr. pterón · islote de estabilidad",   mode: 3,  shell: 7, row: 6, col: 13, accent: "#ff9770" },
+      { name: "Pterón",      sym: "Pn", num: "114", state: "7p² · ala x",      etym: "gr. pterón · islote de estabilidad",   mode: 3,  shell: 7, row: 6, col: 13, accent: "#ff9770" },
       { name: "Mesono",      sym: "Ms", num: "115", state: "7p³ · esfera p",   etym: "gr. mésos · frontera intermedia",     mode: 4,  shell: 7, row: 6, col: 14, accent: "#f15bb5" },
       { name: "Eudoxeno",    sym: "Ex", num: "116", state: "7p⁴ · esplendor",  etym: "gr. eúdoxos · brillo fugaz",          mode: 5,  shell: 7, row: 6, col: 15, accent: "#ff9e00" },
-      { name: "Krateno",     sym: "Ka", num: "117", state: "7p⁵ · dominio",    etym: "gr. krátos · ligadura extrema",       mode: 6,  shell: 7, row: 6, col: 16, accent: "#9b5de5" },
+      { name: "Krateno",     sym: "Ra", num: "117", state: "7p⁵ · dominio",    etym: "gr. krátos · ligadura extrema",       mode: 6,  shell: 7, row: 6, col: 16, accent: "#9b5de5" },
       { name: "Ogkón",       sym: "Og", num: "118", state: "7p⁶ · esfera p",   etym: "gr. ógkos · masa terminal",           mode: 7,  shell: 7, row: 6, col: 17, accent: "#fee440" }
     ];
-
 
 
 
@@ -581,16 +616,28 @@
       }
     }
 
+
+
+
+
+
     elements.forEach((item, idx) => {
       const cell = cellMap.get(item.row + "," + item.col);
       if (cell) {
-        cell.title = `${item.num} · ${item.name} (${item.state})`;
+        cell.textContent = item.sym;
+        cell.title = `Tomo ${item.num} · ${item.name} [${item.sym}] (${item.state})`;
         cell.addEventListener("click", () => {
           state.index = idx;
           renderElement();
         });
       }
     });
+
+
+
+
+
+
 
 
     const state = {
